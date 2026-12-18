@@ -23,9 +23,24 @@ EMAIL_STYLE = "#C7C7C7"
 METADATA_STYLE = "dim"
 
 seed = 42
-user_count = 5
+user_count = 10
 
 rng = random.Random(seed)
+users = []
+
+for user_id in range(1, user_count + 1):
+    first_name = rng.choice(FIRST_NAMES)
+    last_name = rng.choice(LAST_NAMES)
+    email = f"{first_name}.{last_name}@example.com".lower()
+
+    user = {
+        "id": user_id,
+        "first_name": first_name,
+        "last_name": last_name,
+        "email": email,
+    }
+
+    users.append(user)
 
 console = Console(highlight=False)
 table = Table(
@@ -35,18 +50,21 @@ table = Table(
     pad_edge=False,
 )
 
-
 table.add_column("ID", justify="right", style=ID_STYLE)
 table.add_column("First name", style=NAME_STYLE)
 table.add_column("Last name", style=NAME_STYLE)
 table.add_column("Email", style=EMAIL_STYLE)
 
-for user_id in range(1, user_count + 1):
-    first_name = rng.choice(FIRST_NAMES)
-    last_name = rng.choice(LAST_NAMES)
-    email = f"{first_name}.{last_name}@example.com".lower()
+for user in users:
+    table.add_row(
+        str(user["id"]),
+        user["first_name"],
+        user["last_name"],
+        user["email"],
+    )
 
-    table.add_row(str(user_id), first_name, last_name, email)
-
-console.print(f"[{TITLE_STYLE}]Seedforge[/{TITLE_STYLE}] [{METADATA_STYLE}]Users: {user_count} / Seed: {seed}[/{METADATA_STYLE}]")
+console.print(
+    f"[{TITLE_STYLE}]Seedforge[/{TITLE_STYLE}]\n"
+    f"[{METADATA_STYLE}]Users: {len(users)} / Seed: {seed}[/{METADATA_STYLE}]"
+)
 console.print(table)
