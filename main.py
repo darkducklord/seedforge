@@ -1,8 +1,10 @@
+import json
 import random
+from pathlib import Path
 
+from rich import box
 from rich.console import Console
 from rich.table import Table
-from rich import box
 
 FIRST_NAMES = (
     "James", "Keith", "Noah", "Michael", "Edward",
@@ -25,6 +27,11 @@ METADATA_STYLE = "dim"
 seed = 42
 user_count = 10
 
+output_dir = Path("output")
+output_file = output_dir / "users.json"
+
+output_dir.mkdir(exist_ok=True)
+
 rng = random.Random(seed)
 users = []
 
@@ -41,6 +48,9 @@ for user_id in range(1, user_count + 1):
     }
 
     users.append(user)
+
+with output_file.open("w", encoding="utf-8") as file:
+    json.dump(users, file, indent=4)
 
 console = Console(highlight=False)
 table = Table(
@@ -68,3 +78,4 @@ console.print(
     f"[{METADATA_STYLE}]Users: {len(users)} / Seed: {seed}[/{METADATA_STYLE}]"
 )
 console.print(table)
+console.print(f"[{METADATA_STYLE}]Saved to {output_file.as_posix()}[/{METADATA_STYLE}]")
